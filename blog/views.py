@@ -3,8 +3,8 @@ from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from .models import Post
 # Create your views here.
-def index(request):
-    return HttpResponse("Hello, world. You're at the blog index.")
+def welcome(request):
+    return render(request, 'welcome.html')
 
 @login_required
 def home(request):

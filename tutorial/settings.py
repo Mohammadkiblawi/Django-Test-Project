@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
+import shutil
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -29,7 +30,8 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG')=='True'
 
-ALLOWED_HOSTS = []
+# Get from .env, default to local if not found
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
 
 
 # Application definition
@@ -156,7 +158,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 TAILWIND_APP_NAME = 'theme'
-# Example (use the path you got from the 'where' command):
-NPM_BIN_PATH = r"C:\Program Files\nodejs\npm.cmd"
+# This finds 'npm' on Windows, Linux, or Mac automatically
+NPM_BIN_PATH = shutil.which("npm")
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home' # Go here after login

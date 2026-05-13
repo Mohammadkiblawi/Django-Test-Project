@@ -17,9 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include,path
+from blog import views as blog_views
 
 urlpatterns = [
     path('blog/',include('blog.urls')),
+    path('', blog_views.welcome, name='welcome'),
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
     path('admin/', admin.site.urls),
     path('accounts/', include('allauth.urls')),
